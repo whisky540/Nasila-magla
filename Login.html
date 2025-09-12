@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGLA - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a4480;
+            --secondary: #e63946;
+            --accent: #fca311;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .auth-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .auth-left {
+            background: linear-gradient(to bottom right, var(--primary), #0d3a7a);
+            color: white;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .auth-right {
+            padding: 35px;
+            position: relative;
+        }
+        .form-title {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(26, 68, 128, 0.25);
+        }
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .btn-primary:hover {
+            background-color: #0d3a7a;
+            border-color: #0d3a7a;
+        }
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: #6c757d;
+            font-size: 15px;
+        }
+        .auth-switch a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <div class="row g-0">
+                <div class="col-md-6 auth-left">
+                    <div class="logo">
+                        <img src="https://via.placeholder.com/40" alt="MAGLA Logo" class="me-2">
+                        <h1>MAGLA Licensing Portal</h1>
+                    </div>
+                    <h2>Malawi's premier gaming licensing platform</h2>
+                </div>
+                <div class="col-md-6 auth-right">
+                    
+                    <!-- ✅ Login form submits to PHP -->
+                    <form action="php/login.php" method="POST">
+                        <h3 class="form-title">Sign In to Your Account</h3>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="mb-3 password-input">
+                            <label for="user_password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="user_password" name="user_password" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember_me" name="remember_me" value="1">
+                            <label class="form-check-label" for="remember_me">Remember me</label>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Sign In</button>
+                        </div>
+                        
+                        <div class="auth-switch">
+                            Don't have an account? <a href="signup.html">Sign up here</a>
+                        </div>
+                    </form>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

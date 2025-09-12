@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGLA Licensing Portal - Applicant Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a4480;
+            --secondary: #e63946;
+            --accent: #fca311;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary) !important;
+        }
+        
+        .dashboard-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-submitted {
+            background-color: #e9f0ff;
+            color: #3d70ff;
+        }
+        
+        .status-review {
+            background-color: #fff8e6;
+            color: #ffb100;
+        }
+        
+        .status-inspection {
+            background-color: #e6f4ff;
+            color: #1a73e8;
+        }
+        
+        .status-approved {
+            background-color: #e6f4ea;
+            color: #0da958;
+        }
+        
+        .status-rejected {
+            background-color: #fce8e6;
+            color: #ea4335;
+        }
+        
+        .quick-action-btn {
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            display: block;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        
+        .quick-action-btn:hover {
+            background-color: #0d3a7a;
+            color: white;
+            text-decoration: none;
+            transform: scale(1.02);
+        }
+        
+        .notification-alert {
+            position: relative;
+            padding: 15px;
+            border-left: 4px solid var(--accent);
+            background-color: white;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        
+        .license-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        
+        .sidebar {
+            background-color: var(--primary);
+            color: white;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+        }
+        
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            margin: 4px 0;
+            border-radius: 4px;
+        }
+        
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                height: auto;
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <img src="https://via.placeholder.com/40" alt="MAGLA Logo" class="me-2">
+                MAGLA 
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-bell"></i></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-question-circle"></i></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>Operator Name
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 col-md-3 p-0 sidebar">
+                <div class="d-flex flex-column p-3">
+                    <ul class="nav nav-pills flex-column mb-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <i class="fas fa-home"></i> Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-file-alt"></i> Applications
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-id-card"></i> Licenses
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-credit-card"></i> Payments
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-building"></i> Business Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-file-pdf"></i> Documents
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-headset"></i> Support
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10 col-md-9 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2></h2>
+                    <div>
+                        <span class="badge bg-light text-dark p-2">
+                            <i class="fas fa-calendar-alt me-1"></i> 
+                            <span id="current-date"></span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="alert alert-warning d-flex align-items-center" role="alert">
+                            <i class="fas fa-exclamation-circle me-2 fs-4"></i>
+                            <div>
+                                <strong>Renewal Reminder:</strong> Your Casino Operating License expires in 45 days.
+                                <a href="#" class="alert-link">Renew now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="card dashboard-card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Quick Actions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <a href="#" class="quick-action-btn">
+                                            <i class="fas fa-plus-circle fa-2x mb-2"></i>
+                                            <h6>New Application</h6>
+                                            <p class="small mb-0">Apply for a new license</p>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <a href="#" class="quick-action-btn" style="background-color: #0da958;">
+                                            <i class="fas fa-sync-alt fa-2x mb-2"></i>
+                                            <h6>Renew License</h6>
+                                            <p class="small mb-0">Renew an existing license</p>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <a href="#" class="quick-action-btn" style="background-color: #6c757d;">
+                                            <i class="fas fa-download fa-2x mb-2"></i>
+                                            <h6>Download Documents</h6>
+                                            <p class="small mb-0">Get certificates and forms</p>
+                                        </a>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <a href="#" class="quick-action-btn" style="background-color: #fca311;">
+                                            <i class="fas fa-question-circle fa-2x mb-2"></i>
+                                            <h6>Get Help</h6>
+                                            <p class="small mb-0">Contact support</p>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications Status -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <div class="card dashboard-card">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Current Applications</h5>
+                                <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Reference No.</th>
+                                                <th>License Type</th>
+                                                <th>Submitted On</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>#MAGLA-2023-0876</td>
+                                                <td>Casino Operating License</td>
+                                                <td>15 Aug 2023</td>
+                                                <td><span class="status-badge status-review">Under Review</span></td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>#MAGLA-2023-0543</td>
+                                                <td>Slot Machine License</td>
+                                                <td>05 Jul 2023</td>
+                                                <td><span class="status-badge status-inspection">Inspection Scheduled</span></td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>#MAGLA-2023-0231</td>
+                                                <td>Sports Betting License</td>
+                                                <td>20 Jun 2023</td>
+                                                <td><span class="status-badge status-approved">Approved</span></td>
+                                                <td><a href="#" class="btn btn-sm btn-outline-success">Download</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Licenses -->
+                    <div class="col-md-4">
+                        <div class="card dashboard-card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Active Licenses</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="license-item mb-3 position-relative">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <span class="license-badge">Active</span>
+                                            <h6>Casino Operating License</h6>
+                                            <p class="small mb-1">Expires: 15 Nov 2023</p>
+                                            <p class="small mb-2">License #: L-CAS-789456</p>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Download</a>
+                                            <a href="#" class="btn btn-sm btn-outline-success">Renew</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="license-item position-relative">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <span class="license-badge">Active</span>
+                                            <h6>Sports Betting License</h6>
+                                            <p class="small mb-1">Expires: 20 Mar 2024</p>
+                                            <p class="small mb-2">License #: L-BET-123789</p>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Download</a>
+                                            <a href="#" class="btn btn-sm btn-outline-success">Renew</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications and Updates -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card dashboard-card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Recent Notifications</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="notification-alert">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-info-circle text-primary me-3"></i>
+                                        <div>
+                                            <h6 class="mb-1">Application Update</h6>
+                                            <p class="mb-0 small">Your Casino License application is being reviewed by the licensing committee.</p>
+                                            <span class="text-muted small">2 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="notification-alert">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-calendar-check text-warning me-3"></i>
+                                        <div>
+                                            <h6 class="mb-1">Inspection Scheduled</h6>
+                                            <p class="mb-0 small">Your premises inspection for Slot Machine License is scheduled for Aug 30, 2023.</p>
+                                            <span class="text-muted small">1 day ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="notification-alert">
+                                    <div class="d-flex align-items-center">
+                                        <i class="fas fa-file-invoice text-success me-3"></i>
+                                        <div>
+                                            <h6 class="mb-1">Payment Received</h6>
+                                            <p class="mb-0 small">Your payment for Sports Betting License has been processed successfully.</p>
+                                            <span class="text-muted small">3 days ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Help and Resources -->
+                    <div class="col-md-6">
+                        <div class="card dashboard-card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Help & Resources</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex mb-3">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-book fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6>Application Guidelines</h6>
+                                        <p class="small mb-0">Complete guide to applying for gaming licenses in Malawi</p>
+                                        <a href="#" class="small">Download PDF</a>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-3">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-gavel fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6>Regulatory Framework</h6>
+                                        <p class="small mb-0">Laws and regulations governing gaming operations</p>
+                                        <a href="#" class="small">View Documents</a>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i class="fas fa-question-circle fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h6>Need Assistance?</h6>
+                                        <p class="small mb-0">Contact our support team for help with your applications</p>
+                                        <a href="#" class="small">Contact Support</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Set current date
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+    </script>
+</body>
+</html>
